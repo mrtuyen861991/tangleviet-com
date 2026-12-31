@@ -21,7 +21,7 @@ Replaces the WordPress site at tangleviet.vn. Status: test site deployed at tang
 - `tangleviet-com` = the code of `web-admin-hub` (git remote `hub`) + starting content in `database/` + `deploy/`. Change the code in `web-admin-hub`, then merge it here.
 - `deploy/install.sh` installs and updates. The site has its own user, Node, port (8196, local only), data folder (`/var/lib/tangleviet-com`, mode `700` / DB `600`) and hardened systemd service (blocking `/var/data`, `/var/www`, PostgreSQL, MySQL, etc.), so other sites and databases on the server are not touched. See `docs/connection-flow.md` for the full connection flow, Nginx/SSL setup (`deploy/nginx-tangleviet.com.conf`), and admin creation (`deploy/create-admin.sh`).
 - `database/` is used only when the server has no database yet. After that the server's copy is the real one; never overwrite it.
-- `/etc/tangleviet-com.env` controls `SITE_PASSWORD` (leave empty to open the test site without Basic Auth) and `SITE_LIVE` (keep unset on the test site so `noindex, nofollow` and `robots.txt: Disallow: /` stay active).
+- `/etc/tangleviet-com.env` controls `SITE_PASSWORD` (leave empty to open the test site without Basic Auth) and can override `SITE_LIVE`. `deploy/tangleviet-com.service` sets `SITE_LIVE=1` because this server is the real website; a line `SITE_LIVE=0` in the env file hides it from Google again.
 
 - This public copy ships six pages: home, the 39, 49 and 69 triệu packages, about and contact. Other menu links show "Trang này chưa sẵn sàng" until their pages are added. Posts are listed only once a page `tin-tuc` with `<ul class="news">` exists.
 

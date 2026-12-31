@@ -7,7 +7,7 @@ Wants=network-online.target
 User=tangleviet-com
 Group=tangleviet-com
 WorkingDirectory=/opt/tangleviet-com/app
-Environment=NODE_ENV=production TRUST_PROXY=1 HOST=127.0.0.1 PORT=8196 DATA_DIR=/var/lib/tangleviet-com
+Environment=NODE_ENV=production TRUST_PROXY=1 HOST=127.0.0.1 PORT=8196 DATA_DIR=/var/lib/tangleviet-com SITE_LIVE=1
 # Holds SITE_PASSWORD. Without this file the service does not start, so the test site is never open by accident.
 EnvironmentFile=/etc/tangleviet-com.env
 ExecStart=/opt/tangleviet-com/node/bin/node server.js

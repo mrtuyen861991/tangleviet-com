@@ -2,6 +2,10 @@
 
 Newest update first.
 
+## 31 December 2026: tangleviet.vn is open to Google
+
+- The server now runs with `SITE_LIVE=1`: `/robots.txt` says `Allow: /` and names the site map, pages no longer send `noindex`, and the codes under "Mã chuyển đổi" run for visitors.
+
 ## 31 December 2026: tracking codes and own code
 
 - New admin screen "Mã chuyển đổi" (Admins only): IDs of Google Tag Manager, Analytics, Google Ads, Facebook Pixel and ChatGPT Pixel, and own code for `<head>` and the end of the page. It starts with the old site's `GTM-NSN6GVP5`.
